@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillQuest — Don't just play. Level up your mind.</title>
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body data-page="home">
+  <div id="navbar"></div>
+
+  <main>
+    <!-- 3. Welcome Section -->
+    <section class="sq-welcome" aria-label="Welcome Banner">
+      <div class="sq-container">
+        <div class="sq-welcome__box">
+          <div class="sq-welcome__badge">
+            <span class="sq-pulse-dot" aria-hidden="true"></span>
+            <span>Welcome to SkillQuest</span>
+          </div>
+          <p class="sq-welcome__text">
+            Interactive skill-building quests across logic, code, systems, and clear problem communication.
+          </p>
+          <a class="sq-btn sq-btn--sm sq-btn--ghost" href="#how-it-works">How It Works &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4, 5, 6. Hero Section -->
+    <section class="sq-hero" aria-labelledby="hero-heading">
+      <div class="sq-container sq-hero__grid">
+        <div>
+          <span class="sq-hero__tagline">Play. Think. Learn. Grow.</span>
+          <h1 id="hero-heading" class="sq-hero__title">
+            Don't just play. <span class="sq-gradient-text">Level up your mind.</span>
+          </h1>
+          <p class="sq-hero__copy">
+            SkillQuest turns technical fundamentals, logical reasoning, programming craft, structured
+            communication, and real-world problem-solving into fast-paced interactive games.
+          </p>
+          <div class="sq-hero__actions">
+            <a class="sq-btn sq-btn--primary" href="#featured-games">Start Your Journey</a>
+            <a class="sq-btn sq-btn--secondary" href="#daily-challenge">Try Daily Challenge</a>
+          </div>
+        </div>
+
+        <aside class="sq-hero__panel" aria-label="Player Telemetry Preview">
+          <div class="sq-hud-header">
+            <span>PLAYER TELEMETRY</span>
+            <span class="sq-hud-pill" id="sq-level-badge">LVL 5</span>
+          </div>
+
+          <div class="sq-hud-stats">
+            <div class="sq-hud-stat">
+              <span class="sq-hud-stat__num" data-xp-display>1,240 XP</span>
+              <span class="sq-hud-stat__label">Total Experience</span>
+            </div>
+            <div class="sq-hud-stat">
+              <span class="sq-hud-stat__num" data-streak-display>7 Days</span>
+              <span class="sq-hud-stat__label">Active Streak</span>
+            </div>
+            <div class="sq-hud-stat">
+              <span class="sq-hud-stat__num">92%</span>
+              <span class="sq-hud-stat__label">Accuracy</span>
+            </div>
+          </div>
+
+          <div class="sq-skill-bars">
+            <div>
+              <div class="sq-skill-bar__meta">
+                <span>Logic &amp; Algorithms</span>
+                <span>78%</span>
+              </div>
+              <div class="sq-progress"><div class="sq-progress__fill" style="width: 78%;"></div></div>
+            </div>
+            <div>
+              <div class="sq-skill-bar__meta">
+                <span>Programming &amp; Systems</span>
+                <span>68%</span>
+              </div>
+              <div class="sq-progress"><div class="sq-progress__fill" style="width: 68%;"></div></div>
+            </div>
+            <div>
+              <div class="sq-skill-bar__meta">
+                <span>Communication &amp; Strategy</span>
+                <span>74%</span>
+              </div>
+              <div class="sq-progress"><div class="sq-progress__fill" style="width: 74%;"></div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7. Daily Challenge Section -->
+    <section class="sq-section sq-reveal" id="daily-challenge" aria-labelledby="daily-heading">
+      <div class="sq-container">
+        <div class="sq-section__head">
+          <div>
+            <p class="sq-eyebrow">Daily Quest</p>
+            <h2 id="daily-heading" class="sq-section__title">Today's <span class="sq-gradient-text">Daily Challenge</span></h2>
+          </div>
+          <p class="sq-section__subtitle">
+            Solve one focused challenge every day to keep your streak alive and earn bonus XP.
+          </p>
+        </div>
+
+        <div class="sq-challenge-card">
+          <div>
+            <div class="sq-challenge-card__meta">
+              <span class="sq-tag">Logic &amp; Algorithms</span>
+              <span class="sq-tag sq-tag--xp">+75 XP Reward</span>
+            </div>
+            <h3 class="sq-challenge-card__title">Searching a Sorted Array of 1,000,000 Items</h3>
+            <p class="sq-challenge-card__prompt">
+              You need to locate a target value inside a strictly sorted list of one million numbers as
+              fast as possible. Which strategy gives the best worst-case efficiency?
+            </p>
+            <p id="daily-challenge-feedback" class="sq-challenge-feedback" role="status"></p>
+          </div>
+
+          <div id="daily-challenge-options" class="sq-options">
+            <button type="button" class="sq-option-btn">
+              A. Scan every item from index 0 to the end
+            </button>
+            <button type="button" class="sq-option-btn">
+              B. Repeatedly compare with the middle element and halve the search range
+            </button>
+            <button type="button" class="sq-option-btn">
+              C. Re-sort the array randomly and pick three items
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Featured Games -->
+    <section class="sq-section sq-reveal" id="featured-games" aria-labelledby="featured-heading">
+      <div class="sq-container">
+        <div class="sq-section__head">
+          <div>
+            <p class="sq-eyebrow">Playable Modules</p>
+            <h2 id="featured-heading" class="sq-section__title">Featured <span class="sq-gradient-text">Games</span></h2>
+          </div>
+          <a class="sq-btn sq-btn--sm sq-btn--secondary" href="/pages/games.html">View All Tracks</a>
+        </div>
+
+        <div class="sq-grid-3">
+          <article class="sq-card">
+            <div>
+              <div class="sq-card__top">
+                <span class="sq-badge sq-badge--purple">Logic</span>
+                <span class="sq-card__xp">+120 XP</span>
+              </div>
+              <h3 class="sq-card__title">Circuit Matrix</h3>
+              <p class="sq-card__desc">
+                Route signals through logic gates and conditionals to power target nodes with minimal steps.
+              </p>
+            </div>
+            <a class="sq-btn sq-btn--sm sq-btn--ghost" href="/pages/games.html">Launch Quest &rarr;</a>
+          </article>
+
+          <article class="sq-card">
+            <div>
+              <div class="sq-card__top">
+                <span class="sq-badge sq-badge--blue">Programming</span>
+                <span class="sq-card__xp">+150 XP</span>
+              </div>
+              <h3 class="sq-card__title">Bug Hunt Arena</h3>
+              <p class="sq-card__desc">
+                Trace execution flow, spot off-by-one and state bugs, and restore broken workflows under a timer.
+              </p>
+            </div>
+            <a class="sq-btn sq-btn--sm sq-btn--ghost" href="/pages/games.html">Launch Quest &rarr;</a>
+          </article>
+
+          <article class="sq-card">
+            <div>
+              <div class="sq-card__top">
+                <span class="sq-badge sq-badge--cyan">Problem-Solving</span>
+                <span class="sq-card__xp">+140 XP</span>
+              </div>
+              <h3 class="sq-card__title">Pitch &amp; Solve</h3>
+              <p class="sq-card__desc">
+                Break down ambiguous team scenarios, pick trade-offs, and structure clear explanations.
+              </p>
+            </div>
+            <a class="sq-btn sq-btn--sm sq-btn--ghost" href="/pages/games.html">Launch Quest &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Game Categories Preview -->
+    <section class="sq-section sq-reveal" id="categories" aria-labelledby="categories-heading">
+      <div class="sq-container">
+        <div class="sq-section__head">
+          <div>
+            <p class="sq-eyebrow">Skill Domains</p>
+            <h2 id="categories-heading" class="sq-section__title">Game <span class="sq-gradient-text">Categories</span></h2>
+          </div>
+          <p class="sq-section__subtitle">
+            Five interconnected skill pillars built to grow well-rounded thinkers and builders.
+          </p>
+        </div>
+
+        <div class="sq-grid-5">
+          <a class="sq-cat-card" href="/pages/games.html">
+            <div class="sq-cat-card__icon">TS</div>
+            <h3 class="sq-cat-card__title">Technical Skills</h3>
+            <p class="sq-cat-card__text">System architecture, data flows, and core digital tools.</p>
+          </a>
+          <a class="sq-cat-card" href="/pages/games.html">
+            <div class="sq-cat-card__icon">LT</div>
+            <h3 class="sq-cat-card__title">Logical Thinking</h3>
+            <p class="sq-cat-card__text">Deduction, truth tables, patterns, and formal reasoning.</p>
+          </a>
+          <a class="sq-cat-card" href="/pages/games.html">
+            <div class="sq-cat-card__icon">PK</div>
+            <h3 class="sq-cat-card__title">Programming</h3>
+            <p class="sq-cat-card__text">Control flow, debugging, algorithms, and clean structure.</p>
+          </a>
+          <a class="sq-cat-card" href="/pages/games.html">
+            <div class="sq-cat-card__icon">CS</div>
+            <h3 class="sq-cat-card__title">Communication</h3>
+            <p class="sq-cat-card__text">Articulating trade-offs, specs, and clear walkthroughs.</p>
+          </a>
+          <a class="sq-cat-card" href="/pages/games.html">
+            <div class="sq-cat-card__icon">PS</div>
+            <h3 class="sq-cat-card__title">Problem-Solving</h3>
+            <p class="sq-cat-card__text">Decomposing open-ended challenges into testable steps.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 & 11. Learning Streak Preview + XP and Achievement Preview -->
+    <section class="sq-section sq-reveal" id="streak-xp" aria-labelledby="progression-heading">
+      <div class="sq-container">
+        <div class="sq-section__head">
+          <div>
+            <p class="sq-eyebrow">Momentum &amp; Mastery</p>
+            <h2 id="progression-heading" class="sq-section__title">
+              Streak, <span class="sq-gradient-text">XP &amp; Achievements</span>
+            </h2>
+          </div>
+          <p class="sq-section__subtitle">
+            Consistent short sessions compound into real skill mastery—tracked with XP and badges.
+          </p>
+        </div>
+
+        <div class="sq-progression-grid">
+          <article class="sq-card">
+            <div>
+              <div class="sq-card__top">
+                <span class="sq-badge sq-badge--cyan">Learning Streak</span>
+                <span class="sq-card__xp" data-streak-display>7 Days</span>
+              </div>
+              <h3 class="sq-card__title">Stay Consistent Every Week</h3>
+              <p class="sq-card__desc">
+                Complete one daily challenge or game round each day to build momentum across the week.
+              </p>
+              <div class="sq-streak-days" aria-label="Weekly streak tracker">
+                <div class="sq-day is-done">MON</div>
+                <div class="sq-day is-done">TUE</div>
+                <div class="sq-day is-done">WED</div>
+                <div class="sq-day is-done">THU</div>
+                <div class="sq-day is-done">FRI</div>
+                <div class="sq-day is-done">SAT</div>
+                <div class="sq-day is-today">SUN</div>
+              </div>
+            </div>
+            <a class="sq-btn sq-btn--sm sq-btn--ghost" href="#daily-challenge">Keep Today's Streak &rarr;</a>
+          </article>
+
+          <article class="sq-card">
+            <div>
+              <div class="sq-card__top">
+                <span class="sq-badge sq-badge--purple">XP &amp; Achievements</span>
+                <span class="sq-card__xp" data-xp-display>1,240 XP</span>
+              </div>
+              <h3 class="sq-card__title">Unlock Milestones &amp; Badges</h3>
+              <p class="sq-card__desc">
+                Earn XP for every solved puzzle and unlock badges as you master new skill domains.
+              </p>
+              <div class="sq-badges-row">
+                <span class="sq-achievement">&#9733; First 1,000 XP</span>
+                <span class="sq-achievement">&#9889; 7-Day Streak</span>
+                <span class="sq-achievement">&#128736; Logic Tactician</span>
+                <span class="sq-achievement">&#128172; Clear Explainer</span>
+              </div>
+            </div>
+            <a class="sq-btn sq-btn--sm sq-btn--ghost" href="/pages/games.html">Earn More XP &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. How SkillQuest Works -->
+    <section class="sq-section sq-reveal" id="how-it-works" aria-labelledby="how-heading">
+      <div class="sq-container">
+        <div class="sq-section__head">
+          <div>
+            <p class="sq-eyebrow">Game Loop</p>
+            <h2 id="how-heading" class="sq-section__title">How <span class="sq-gradient-text">SkillQuest</span> Works</h2>
+          </div>
+          <p class="sq-section__subtitle">
+            A clear four-step loop designed to turn curiosity into repeatable skill.
+          </p>
+        </div>
+
+        <div class="sq-grid-4">
+          <article class="sq-card">
+            <div>
+              <div class="sq-step-num">1</div>
+              <h3 class="sq-card__title">Pick a Quest</h3>
+              <p class="sq-card__desc">
+                Choose a daily challenge or select a game across logic, programming, or communication.
+              </p>
+            </div>
+          </article>
+
+          <article class="sq-card">
+            <div>
+              <div class="sq-step-num">2</div>
+              <h3 class="sq-card__title">Test &amp; Reason</h3>
+              <p class="sq-card__desc">
+                Experiment, debug, and weigh trade-offs inside interactive scenarios rather than passive reading.
+              </p>
+            </div>
+          </article>
+
+          <article class="sq-card">
+            <div>
+              <div class="sq-step-num">3</div>
+              <h3 class="sq-card__title">Reflect &amp; Explain</h3>
+              <p class="sq-card__desc">
+                Review why solutions work and practice communicating your reasoning clearly.
+              </p>
+            </div>
+          </article>
+
+          <article class="sq-card">
+            <div>
+              <div class="sq-step-num">4</div>
+              <h3 class="sq-card__title">Earn XP &amp; Level Up</h3>
+              <p class="sq-card__desc">
+                Grow your streak, collect XP, and unlock badges as your confidence and speed climb.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. Footer -->
+  <div id="footer"></div>
+
+  <script type="module" src="/scripts/main.js"></script>
+</body>
+</html>
