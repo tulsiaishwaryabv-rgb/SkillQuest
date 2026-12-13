@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillQuest — Explore Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/explore.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#explore" class="brand" data-nav="explore">
+        <span class="brand-badge" aria-hidden="true">SQ</span>
+        <span>SkillQuest</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <button type="button" class="nav-link is-active" data-nav="explore">
+          Explore Games
+        </button>
+        <button type="button" class="nav-link" data-nav="categories">
+          Categories (8)
+        </button>
+      </nav>
+
+      <div class="header-stats" aria-label="Player Progress">
+        <span class="stat-pill" id="xp-display">0 XP</span>
+        <span class="stat-pill stat-pill--muted" id="completed-display">0 / 40 Cleared</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root" class="container app-main" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>SkillQuest Modular Game Architecture</span>
+      <span>8 Categories • 40 Sub-Games • Ready for v2+ Gameplay Expansion</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
