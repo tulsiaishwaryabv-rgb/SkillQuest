@@ -1,22 +1,43 @@
 import { LEVELS as detectiveLevels } from "../data/levels/detective-zone.js";
-import { LEVELS as codingLevels } from "../data/levels/coding-arena.js";
-import { LEVELS as logicLevels } from "../data/levels/logic-lab.js";
-import { LEVELS as cyberLevels } from "../data/levels/cyber-quest.js";
-import { LEVELS as speakupLevels } from "../data/levels/speakup-zone.js";
-import { LEVELS as techLevels } from "../data/levels/tech-explorer.js";
-import { LEVELS as observationLevels } from "../data/levels/observation-zone.js";
-import { LEVELS as decisionLevels } from "../data/levels/decision-master.js";
+import { CODING_ARENA_DATA, CODING_TIERS } from "../data/levels/coding-arena.js";
+import { LOGIC_LAB_DATA, LOGIC_TIERS } from "../data/levels/logic-lab.js";
 
 const LEVEL_MODULES = {
-  "detective-zone": detectiveLevels,
-  "coding-arena": codingLevels,
-  "logic-lab": logicLevels,
-  "cyber-quest": cyberLevels,
-  "speakup-zone": speakupLevels,
-  "tech-explorer": techLevels,
-  "observation-zone": observationLevels,
-  "decision-master": decisionLevels
+  "detective-zone": detectiveLevels
 };
+
+const TIER_MULTIPLIER = {
+  Beginner: 1.0,
+  Intermediate: 1.2,
+  Advanced: 1.45,
+  Expert: 1.75
+};
+
+export function getTieredChallenge(categoryId, gameId, tier = "Beginner") {
+  if (categoryId === "coding-arena") {
+    const gameSet = CODING_ARENA_DATA[gameId];
+    if (!gameSet) return null;
+    const validTier = CODING_TIERS.includes(tier) ? tier : "Beginner";
+    return {
+      tiers: CODING_TIERS,
+      activeTier: validTier,
+      challenge: gameSet[validTier] || gameSet.Beginner
+    };
+  }
+
+  if (categoryId === "logic-lab") {
+    const gameSet = LOGIC_LAB_DATA[gameId];
+    if (!gameSet) return null;
+    const validTier = LOGIC_TIERS.includes(tier) ? tier : "Beginner";
+    return {
+      tiers: LOGIC_TIERS,
+      activeTier: validTier,
+      challenge: gameSet[validTier] || gameSet.Beginner
+    };
+  }
+
+  return null;
+}
 
 export function getLevelsForGame(game) {
   const mod = LEVEL_MODULES[game.categoryId] || {};
@@ -42,11 +63,12 @@ export function getLevelsForGame(game) {
   ];
 }
 
-export function calculateEarnedXp(baseXp, correctCount, totalLevels, hintUsed) {
+export function calculateEarnedXp(baseXp, correctCount, totalLevels, hintUsed, tier = "Beginner") {
   if (totalLevels <= 0) return 0;
   const ratio = correctCount / totalLevels;
-  const hintPenalty = hintUsed ? 0.8 : 1;
-  return Math.max(25, Math.round(baseXp * ratio * hintPenalty));
+  const mult = TIER_MULTIPLIER[tier] || 1;
+  const hintFactor = hintUsed ? 0.8 : 1;
+  return Math.max(25, Math.round(baseXp * mult * ratio * hintFactor));
 }
 
 export function getRankFromXp(xp) {
